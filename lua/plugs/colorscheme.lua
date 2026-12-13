@@ -29,6 +29,9 @@ local rose_pine_frappe = {
   base = '#191724', -- base — main background
   mantle = '#090713', -- below base — statusline filename bg
   crust = '#020109', -- deepest layer
+
+  -- not a catppuccin slot: read by highlight_overrides
+  bright_pine = '#609fbb', -- bright pine — keywords
   -- tinty:end
 }
 
@@ -55,6 +58,33 @@ return {
             RenderMarkdownTableHead = { fg = C.rosewater, bold = true },
             RenderMarkdownTableRow = { fg = C.overlay2 },
           }
+          -- syntax roles as in Rosé Pine and the nushell theme: gold strings, pine keywords,
+          -- iris numbers; catppuccin's green stays pine so diffs keep their colour
+          for _, group in ipairs { 'String', '@string.special.url.html' } do
+            hl[group] = { fg = C.peach }
+          end
+          for _, group in ipairs { '@string.escape', '@string.regexp' } do
+            hl[group] = { fg = C.sky }
+          end
+          for _, group in ipairs {
+            'Statement',
+            'Conditional',
+            'Repeat',
+            'Keyword',
+            'Exception',
+            'Include',
+            'Macro',
+            '@keyword.function',
+            '@keyword.operator',
+            '@keyword.return',
+            '@keyword.export',
+          } do
+            hl[group] = { fg = C.bright_pine }
+          end
+          for _, group in ipairs { 'Number', 'Float', 'Constant', '@constant.builtin', '@function.builtin' } do
+            hl[group] = { fg = C.blue }
+          end
+          hl.Boolean = { fg = C.yellow }
           -- bright rose protagonist first, then one distinct hue per level
           for i, c in ipairs { C.rosewater, C.blue, C.peach, C.teal, C.green, C.subtext1 } do
             hl['RenderMarkdownH' .. i] = { fg = c, bold = true }
