@@ -2,33 +2,33 @@ local rose_pine_frappe = {
   -- tinty:start
   -- color slots (catppuccin uses these for syntax highlighting)
   rosewater = '#fff0ee', -- bright rose — brightest protagonist (H1)
-  flamingo = '#ffaace', -- bright accent (palette-driven) — decorative warm
-  pink = '#f6c177', -- twilight indigo — shebang/Special, kept distinct from blue/functions
-  mauve = '#ffaace', -- bright moon (peachy pink) — reserved keywords (if/else/for/return/func/etc.)
-  red = '#eb6f92', -- moon amber — errors, deletions
-  maroon = '#eb6f92', -- error/warn family (palette-driven) — subtle warnings
-  peach = '#f6c177', -- secondary warm data (palette-driven) — operators, numbers, booleans
-  yellow = '#ebbcba', -- star yellow — built-in types, italics
-  green = '#31748f', -- hill sage — strings, diff added (canonical catppuccin green)
-  teal = '#9ccfd8', -- swirl cyan — types
-  sky = '#9ccfd8', -- foam — operators, info, special punctuation
+  flamingo = '#ffaace', -- bright love — decorative warm accent
+  pink = '#f6c177', -- gold (RP reuses it for base0E) — Special, shebang
+  mauve = '#ffaace', -- bright love — keywords, identifiers
+  red = '#eb6f92', -- love — errors, deletions
+  maroon = '#eb6f92', -- love — the error family's second tone
+  peach = '#f6c177', -- gold — numbers, constants
+  yellow = '#ebbcba', -- rose — types, warnings
+  green = '#31748f', -- pine — strings, diff added
+  teal = '#9ccfd8', -- foam
+  sky = '#9ccfd8', -- foam — operators, info
   sapphire = '#d6ffff', -- bright foam — constructors
-  blue = '#c4a7e7', -- sky-swirl blue — functions/Directory ("blue carries the code")
-  lavender = '#ffecff', -- (swapped) brighter pale sky — variables, identifiers, @property, @variable.member
+  blue = '#c4a7e7', -- iris — functions, borders ("iris carries the code")
+  lavender = '#ffecff', -- light iris — members, properties, cursor line number
 
   -- text + UI luminance gradient (brightest → darkest)
-  text = '#e0def4', -- palette body fg
-  subtext1 = '#8c88a6', -- swirl bright — dim text
-  subtext0 = '#94aac0', -- (hardcoded) — slightly dimmer than subtext1
-  overlay2 = '#6e6a86', -- swirl mid — line numbers, comments
-  overlay1 = '#6c84a0', -- (hardcoded) — UI chrome
-  overlay0 = '#506a88', -- (hardcoded) — darker chrome
-  surface2 = '#26233a', -- swirl shadow — selections, borders
-  surface1 = '#2e4068', -- (hardcoded) — between surface2 and surface0
-  surface0 = '#1f1d2e', -- lighter sky stratum — input bg
-  base = '#191724', -- deep cobalt — main background
-  mantle = '#090713', -- below base — code block bg
-  crust = '#020109', -- deepest cobalt — bottommost layer
+  text = '#e0def4', -- text — body fg
+  subtext1 = '#8c88a6', -- subtle — dim text
+  subtext0 = '#8c88a6', -- subtle — float and explorer titles
+  overlay2 = '#6e6a86', -- muted — comments, delimiters
+  overlay1 = '#6e6a86', -- muted — concealed text
+  overlay0 = '#524f67', -- highlight high — NonText, scrollbar thumb
+  surface2 = '#26233a', -- overlay — raised UI
+  surface1 = '#524f67', -- highlight high — line numbers, Visual, LSP references, separators
+  surface0 = '#1f1d2e', -- surface — menu selection, input bg
+  base = '#191724', -- base — main background
+  mantle = '#090713', -- below base — statusline filename bg
+  crust = '#020109', -- deepest layer
   -- tinty:end
 }
 
