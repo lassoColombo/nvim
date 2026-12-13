@@ -13,7 +13,8 @@ Every change follows these.
 - **Neovim first, plugins second.** What Neovim does on its own is used as it
   is: `vim.lsp.config` and `vim.lsp.enable` for the servers, `vim.diagnostic`
   for diagnostics, `winborder` for float borders, the treesitter `foldexpr` for
-  folds. A plugin earns its place only where Neovim has nothing.
+  folds, `:mksession` for sessions. A plugin replaces a builtin only where it
+  does clearly more, and the section below that describes it says what more.
 - **Only what differs from the defaults.** A setting that restates a default
   is removed. Every line left in a config is a deliberate change, so reading
   it tells what was changed.
@@ -24,11 +25,11 @@ Every change follows these.
   config grows long or complex gets a directory, whose `init.lua` is the spec.
   A plugin that only serves another one (a cmp source, LuaSnip, dap-ui,
   plenary) is declared in that plugin's `dependencies` and lives in its file.
-  Several files still hold more than one plugin; splitting them is in Open.
-- **The default shell.** Neovim runs commands with `$SHELL` (zsh). nushell is
-  called by name only where a command needs it. Using nu as `'shell'` loaded
-  the whole interactive config for every shell command, which regenerated the
-  completion inits and reached the zellij bootstrap each time.
+- **The default shell.** Neovim runs commands with `$SHELL` (zsh), and calls
+  nu by name only where a command needs it. nu as `'shell'` is rejected: it
+  would load the whole interactive config for every shell command,
+  regenerating the completion inits and reaching the zellij bootstrap each
+  time.
 
 ## Startup and loading
 
@@ -62,80 +63,59 @@ These do, each for a reason:
 - **nvim-treesitter**: it installs the missing parsers and attaches to every
   buffer from the start.
 - **catppuccin**: the colorscheme, with `priority = 1000` so it loads first.
-- **mason-tool-installer**: it installs whatever is missing on `VimEnter`.
+- **mason-tool-installer**: it installs whatever tool is missing on
+  `VimEnter`.
 
 ## LSP and Mason
 
 Servers are enabled by name in the `vim.lsp.enable { ... }` list in
-`lua/plugs/lsp.lua` and run on nvim-lspconfig's defaults. Every server gets
-nvim-cmp's capabilities through `vim.lsp.config('*', ...)`.
-
-A server that needs settings gets `after/lsp/<name>.lua`, which returns a
-`vim.lsp.Config` table that Neovim merges into the server's config. The files
-live in `after/` because lazy puts the plugins after the config dir on the
-runtimepath: a top-level `lsp/<name>.lua` would lose to nvim-lspconfig's own
+`lua/plugs/lsp.lua` and run on nvim-lspconfig's defaults. A server that needs
+settings gets `after/lsp/<name>.lua`, which returns a `vim.lsp.Config` table
+that Neovim merges into the server's config. The files live in `after/`
+because lazy puts the plugins after the config dir on the runtimepath: a
+top-level `lsp/<name>.lua` would lose to nvim-lspconfig's own
 `lsp/<name>.lua` on shared keys.
 
-The servers with settings:
-
-- **rust_analyzer** runs clippy instead of `cargo check` and turns on rustc's
-  style lints. Its inlay hints are generous because they stay off until the
-  inlay-hint toggle. It is the only server not installed by Mason: it comes
-  from rustup's `rust-analyzer` component through the `~/.cargo/bin` proxy,
-  which picks the version from the project's `rust-toolchain.toml`. A server
-  that does not match the project's toolchain gives wrong results.
-- **pyright** checks in `basic` mode across the whole workspace and leaves
-  organising imports to ruff, which runs as a second server and as the
-  formatter.
-- **jsonls** and **yamlls** take their schemas from schemastore.nvim, with the
-  servers' own schema store download turned off.
-- **ts_ls** loads `@vue/typescript-plugin` from Mason's
-  `vue-language-server` package, so it also serves `.vue` files next to
-  vue_ls.
-- **emmet_language_server**, **jdtls**, **lua_ls** and **terraformls** set a
-  few options each.
-- **sqls** has its own section below.
+- **rust_analyzer** is the only server not installed by Mason. It comes from
+  rustup's `rust-analyzer` component through the `~/.cargo/bin` proxy, which
+  picks the version from the project's `rust-toolchain.toml`: a server that
+  does not match the project's toolchain gives wrong results. Its diagnostics
+  come from clippy, which adds idiom lints to the compiler's errors. Its inlay
+  hints are generous because they stay off until the inlay-hint toggle.
+- **pyright** leaves organising imports to ruff, which also runs as a server
+  and as the formatter, so only one tool rewrites imports.
+- **ts_ls** loads `@vue/typescript-plugin` from inside Mason's
+  `vue-language-server` package, so the TypeScript in `.vue` files is served.
+  The two packages have to stay installed together.
 
 The web stack (ts, vue, html, css, emmet and their snippets), jdtls,
-terraformls and the Ansible setup stay even when they look idle: some are
-used rarely, others for work.
+terraformls, the Ansible setup and the DAP stack stay even when they look
+idle: some are used rarely, others for work.
 
-**Mason.** mason-tool-installer installs every tool on startup. Each file
-declares the tools its plugin uses with a fragment:
+**Mason.** Each file declares the Mason tools its plugin uses with a fragment:
 
 ```lua
 { 'WhoIsSethDaniel/mason-tool-installer.nvim', opts_extend = { 'ensure_installed' }, opts = { ensure_installed = { ... } } }
 ```
 
-`lsp.lua` declares the servers and linters, `format.lua` the formatters and
-`dap.lua` the debug adapters. Removing a plugin's file removes its tools too.
 Every fragment needs its own `opts_extend`: lazy merges fragments in import
 order and only sees the `opts_extend` of the fragments merged so far, so
 without it a later list replaces an earlier one.
 
-**Linters.** ansible-lint runs inside ansiblels. golangci-lint runs through
-none-ls, which exists only for it.
+**Linters.** Neovim runs no command-line linters on its own. ansible-lint runs
+inside ansiblels, and golangci-lint through none-ls, which exists only for it.
 
-**lazydev** gives lua_ls the Neovim API and luv types when editing Lua.
-
-## Diagnostics
-
-`vim.diagnostic.config` in `opts.lua` sorts by severity, underlines only
-errors and shows virtual text with the source when several sources are
-present. `virtual_lines` stays off: on the current line it repeated the
-virtual text. `<leader>d` and `<leader>D` send the buffer's or the
-workspace's diagnostics to the quickfix list.
+**Diagnostics.** `virtual_lines` stays off: on the current line it repeats the
+virtual text.
 
 ## Completion and snippets
 
-nvim-cmp loads on `InsertEnter` and also on `CmdlineEnter`, so `:` completion
-works before the first insert. Its sources, by priority, are lazydev, the LSP,
-LuaSnip, signature help, html-css, paths and the buffer. `<C-y>` confirms.
-
-LuaSnip's keys are `<C-j>` and `<C-k>` to jump forward and back, `<C-h>` to
-cycle a choice and `<C-l>` to pick a choice from a list. Each calls
-`fallback()` outside a snippet, so the key keeps its normal insert-mode
-behaviour.
+nvim-cmp replaces Neovim's `vim.lsp.completion`, which completes only from
+language servers. cmp adds snippets, paths, buffer words and the command
+line. It loads on `CmdlineEnter` as well as `InsertEnter`, so `:` completion
+works before the first insert. The LuaSnip keys (`<C-j>`, `<C-k>`, `<C-h>`,
+`<C-l>`) call `fallback()` outside a snippet, so the key keeps its normal
+insert-mode behaviour.
 
 Snippets are hand-written in `lua/plugs/cmp/snippets/` and loaded by LuaSnip's
 Lua loader: `<ft>.lua` or `<ft>/*.lua`, where `<ft>` is the Neovim filetype
@@ -151,46 +131,40 @@ transitive, which is why typescriptreact names both, and it must run before
 
 ## Formatting
 
-conform.nvim formats on save, with a per-filetype formatter list in
-`lua/plugs/format.lua` and the LSP as the fallback. `<leader>f` formats the
-buffer, or the selection in visual mode. `<leader><leader><leader>f` flips a
-local flag in that file that turns format on save off and on. Files under
-`node_modules/` and `venv/` are never formatted on save.
+conform.nvim formats on save, with the LSP as the fallback. It replaces
+`vim.lsp.buf.format`, which reaches only language servers, while most
+formatters here (stylua, prettier, goimports, sqlfmt) are command-line tools.
+The format-on-save toggle flips a local flag in `lua/plugs/format.lua`. Files
+under `node_modules/` and `venv/` are never formatted on save, since they are
+someone else's code.
 
-- **golines** wraps Go at 125 columns. Its default of 100 columns put one
-  argument per line, which was too aggressive.
-- **sqlfmt** formats SQL at 80 columns. sql-formatter, the alternative, was
-  poorly supported.
-- ruff comes with the language servers, and rustfmt and `terraform fmt` with
-  their toolchains. Mason installs the other formatters.
+golines wraps Go at 125 columns: its default of 100 puts one argument per
+line, which is too aggressive. ruff comes with the language servers, and
+rustfmt and `terraform fmt` with their toolchains, so they match the
+project's version. Mason installs the other formatters.
 
 ## Treesitter
 
-nvim-treesitter runs on its `main` branch. It installs the parsers in an
-explicit list, and anything else is installed on demand with `:TSInstall`.
+nvim-treesitter runs on its `main` branch, a rewrite: upstream keeps `master`
+locked, for Neovim 0.11 only. On `main` the plugin installs parsers and
+queries but enables nothing, so a `FileType` autocmd starts treesitter
+highlighting and indent on every buffer whose language has a parser. The
+parsers come from an explicit list; anything else is installed on demand with
+`:TSInstall`.
 
-A `FileType` autocmd starts treesitter highlighting and treesitter indent on
-every buffer whose language has a parser. Folds use Neovim's treesitter
-`foldexpr` and start open. yaml folds by indent instead, with the levels
-deeper than 2 closed (`ftplugin/yaml.lua`).
-
-- **nvim-treesitter-context** shows the enclosing blocks at the top of the
-  window. It is currently attached only to yaml and json; this is an
-  experiment, not a decision.
-- **nvim-treesitter-textobjects** adds `a`/`i` select maps for assignments,
-  attributes, blocks, calls, classes, comments, conditionals, functions,
-  loops and parameters, and `]`/`[` moves between them.
-- **nvim-ts-autotag** closes and renames HTML tags, in Vue files too.
+nvim-treesitter-context, which shows the enclosing blocks at the top of the
+window, is attached only to yaml and json. This is an experiment, not a
+decision.
 
 ## Keys
 
-`<leader>` is Space. Where a map lives depends on what it acts on:
+`<leader>` is Space. Where a map lives follows the one-plugin-one-file
+principle:
 
 - A plugin's global maps go in its spec's `keys` field.
 - Buffer-local maps go in an `on_attach` or a ftplugin.
-- Core maps (windows, diagnostics, LSP, core option toggles) go in
-  `lua/keys.lua`. The LSP maps are global: they act on whatever client is
-  attached.
+- Core maps go in `lua/keys.lua`. The LSP maps are global: they act on
+  whatever client is attached.
 - A personal module's maps go in its `setup()`.
 
 The families:
@@ -199,14 +173,13 @@ The families:
 |--------|-----|
 | `<leader>` + letter | LSP actions, diagnostics, format, explorer, write, quickfix |
 | `<leader>g` | git |
-| `\` | telescope pickers (`<C-f>`, `<C-s>` and `<C-b>` repeat the most used ones) |
-| `<leader><leader>` | filetype and module actions: sessions, kubectl, sqls, venv, markdown, Go tests |
+| `\` | telescope pickers |
+| `<leader><leader>` | filetype and module actions |
 | `<leader><leader><leader>` | toggles |
 | `F1` to `F12` | the debugger, in the classic F-key layout |
 
 Every toggle reports its new state through `require 'toggle'`: INFO when the
-thing turns on, WARN when it turns off. which-key shows the pending keys with
-no delay and names the groups.
+thing turns on, WARN when it turns off.
 
 `<leader>w` runs `:update`, not `:w`. `:update` writes only a modified buffer,
 so a needless write does not bump the file's mtime and make the other Neovim
@@ -216,81 +189,70 @@ instances reload it (see filewatch).
 
 The colorscheme is catppuccin's frappe flavour with its colours replaced by
 the Rosé Pine palette, the user's palette everywhere. The palette sits in
-`lua/plugs/colorscheme.lua` between the `tinty:start` and `tinty:end`
-markers, where tinty writes it, so a hand edit there does not last. `highlight_overrides`
-then gives the syntax the same roles as Rosé Pine and the nushell theme: gold
-strings, bright pine keywords and iris numbers. catppuccin's green stays pine,
-so diffs keep their colour.
+`lua/plugs/colorscheme.lua` between the `tinty:start` and `tinty:end` markers,
+where tinty writes it, so a hand edit there does not last.
+`highlight_overrides` then gives the syntax the same roles as Rosé Pine and
+the nushell theme: gold strings, bright pine keywords and iris numbers.
+catppuccin's green stays pine, so diffs keep their colour.
 
 The background and the floats are transparent, so the terminal's background
 shows through. Floats therefore need borders: `winborder = 'rounded'`, or
 hover and signature text would sit directly on the code. The overrides also
 fix what transparency breaks. Menu selections move to `surface1`, because
 `surface0` on a transparent float is almost invisible, and the statusline's
-filename section moves to `surface0`, because catppuccin's `mantle` looked
+filename section moves to `surface0`, because catppuccin's `mantle` looks
 like a hole in the background.
 
-From mini.nvim come the statusline (global, `laststatus = 3`, with the branch
-and diff summary from gitsigns), the icons (with a mock of
-nvim-web-devicons for telescope and codediff) and the notifications.
-mini.notify replaces `vim.notify` and shows LSP progress; its `winblend` is 0,
-because the default blended the transparent float into a dark band over the
-cursor line. mini.hipatterns colours hex values in place.
+mini.statusline replaces the default statusline, which shows neither the mode
+nor git. mini.notify replaces `vim.notify`, which writes to the message line,
+with floats that close on their own; it also takes over the LSP progress that
+the default statusline showed. Its `winblend` is 0, because the default blends
+the transparent float into a dark band over the cursor line. mini.icons serves telescope and codediff through a mock of
+nvim-web-devicons, so there is one icon set.
 
 ## Editing
 
-mini.nvim also provides the explorer (mini.files), text objects (mini.ai,
-with treesitter-based function, class and block objects), surround
-(mini.surround on `ga`, `gd` and `gr`), autopairs and the indent scope guide.
-
-In mini.files, `H` toggles dotfiles and the choice survives closing the
-explorer; mini.files' own `H` is turned off. `ya`, `yr`, `yh`, `yt`, `ye`
-and `y~` yank the entry's path in different forms, and `yi` yanks an import
-statement for Lua, Python and Go files.
-
-nvim-bqf adds a preview to the quickfix window, for files under 100 KiB.
+mini.files replaces netrw, which is disabled: it edits the file system as a
+buffer. In it, `H` has one meaning, the dotfiles toggle; mini.files' own `H`
+is turned off. mini.ai adds treesitter-based objects (function, class, block)
+and function calls to Neovim's text objects. nvim-bqf adds a preview to the
+quickfix window, which has none.
 
 ## Git
 
-gitsigns owns the gutter, hunk staging and reset, inline preview and blame.
-Hunk moves are `]h` and `[h`, so `]c` and `[c` stay class moves. In a diff
-window `]h` and `[h` move between diff changes; a core map in `keys.lua` does
-the same in buffers gitsigns is not attached to. `<leader>gf` puts every
-changed and untracked file in the quickfix list.
+Neovim has no git integration. gitsigns owns the gutter, hunk staging and
+blame. Its hunk moves are `]h` and `[h`, so `]c` and `[c` stay class moves. In
+a diff window they move between diff changes, and a core map in `keys.lua`
+does the same in buffers gitsigns is not attached to.
 
-codediff shows full diffs. It replaced diffview because it refreshes its file
-list and panes as files change on disk, new files included, while diffview
-reloaded its list only when the git index changed. `<leader>gv` shows the
-uncommitted changes. `<leader>gB` shows the changes since the base that
-`worktree start` recorded for the branch in git config
-(`branch.<name>.worktree-base`). `<leader>gV` shows the file's history. The
-first two replace the view open in the tab, because `:CodeDiff` without
-arguments inside a CodeDiff tab closes it instead.
+codediff shows full diffs, because it refreshes its file list and panes as
+files change on disk, new files included. diffview is rejected: it reloads its
+list only when the git index changes. `<leader>gB` diffs against the base that
+`worktree start` records for the branch in git config
+(`branch.<name>.worktree-base`), so it works only on branches made by
+`worktree start`. `<leader>gv` and `<leader>gB` replace the view open in the
+tab, because `:CodeDiff` without arguments inside a CodeDiff tab closes it.
 
 ## Debugging
 
-nvim-dap with dap-ui, which opens when a session starts and closes when it
-ends. nvim-dap-go and nvim-dap-python set up the adapters; Python adds a
-Django `manage.py` configuration. `<leader><leader>r` and `<leader><leader>t`
-debug the Go test under the cursor and the last one. nvim-dap-virtual-text
-shows values inline, and goto-breakpoints moves between breakpoints with
-`]b` and `[b`. The DAP stack stays even when it looks idle.
+nvim-dap with dap-ui and the Go and Python adapters. The Python adapter takes
+venv-selector's python when it first loads, so a venv chosen later does not
+reach the debugger, and every venv needs debugpy (see Open).
 
 ## Languages
 
-- **Markdown.** render-markdown renders in the buffer, nvim-toc writes a table
-  of contents and live-preview shows the file in the browser. Markdown buffers
-  wrap. `<leader><leader>C` generates the `# Commands` section of a Nushell
-  module's README. It is the only place that runs `nu`, with `nu -l -c`,
-  because only the login config puts the module on `NU_LIB_DIRS`.
-- **Python.** venv-selector picks the venv for pyright and the debugger.
-- **Ansible.** `ftdetect/yaml.ansible.lua` gives yaml files in Ansible
-  directories the `yaml.ansible` filetype, which starts ansiblels.
+- **Markdown.** `<leader><leader>C` generates the `# Commands` section of a
+  Nushell module's README. It runs `nu -l -c`, because only the login config
+  puts the module on `NU_LIB_DIRS`.
+- **Python.** venv-selector picks the venv pyright analyses.
+- **Ansible.** Neovim cannot tell Ansible yaml from plain yaml, so
+  `ftdetect/yaml.ansible.lua` gives yaml files in Ansible directories the
+  `yaml.ansible` filetype, which starts ansiblels.
 
 ## Personal modules
 
-These are plain Lua modules in `lua/`, not lazy specs. `init.lua` calls
-`setup()` on the first two, and each `setup()` creates its own keymaps.
+These are plain Lua modules in `lua/`, not lazy specs, and each `setup()`
+creates its own keymaps.
 
 - **filewatch** keeps buffers in sync when several Neovim instances edit the
   same repo. On its own, Neovim checks the file on disk only after a shell
@@ -298,18 +260,16 @@ These are plain Lua modules in `lua/`, not lazy specs. `init.lua` calls
   through a multiplexer, so a buffer could sit on stale content for hours and
   then overwrite the other instance's work on `:w`. filewatch runs
   `:checktime` on more events and on a timer, in normal mode only. It reports
-  every reload, asks what to do when a modified buffer's file changed on disk
-  (with a diff option), and warns when the file is already open in another
-  running Neovim.
-- **sessions** keeps one session per working directory under Neovim's data
-  dir. On exit it updates only a session that is active (resumed or written
-  in this run), so a quick `nvim file`, a commit message or a `kubectl edit`
-  cannot replace the project's session. `<leader><leader>sm` lists the
-  sessions in a buffer, and deleting lines and writing it deletes them.
+  every reload, asks what to do when a modified buffer's file changed on disk,
+  and warns when the file is already open in another running Neovim.
+- **sessions** keeps one `:mksession` file per working directory. On exit it
+  updates only a session that is active (resumed or written in this run), so
+  a quick `nvim file`, a commit message or a `kubectl edit` cannot replace the
+  project's session.
 - **kubectl** sends the visual selection, or the whole buffer, to
-  `kubectl apply`, `replace` or `delete` on stdin. What is applied is what is
-  on screen, saved or not. Its maps are buffer-local in `ftplugin/yaml.lua`
-  and load the module on first use.
+  `kubectl apply`, `replace` or `delete` on stdin, so what is applied is what
+  is on screen, saved or not. Its maps are buffer-local in
+  `ftplugin/yaml.lua` and load the module on first use.
 
 ## sqls and usql
 
@@ -319,8 +279,7 @@ as its root, started on exactly one connection: the folder's, or else
 `$USQL_CONNECTION`. The sqls config is rendered from `usql -X -c '\cset'`
 right before the server starts, into a 0600 file under Neovim's cache dir.
 Anywhere else, or when something fails, sqls starts bare on its own config,
-with a warning when a connection was asked for. `<leader><leader>x` runs the
-statement under the cursor or the selection.
+with a warning when a connection was asked for.
 
 ## To review
 
@@ -336,11 +295,11 @@ These parts work, but their design is not ratified and will be reviewed.
 - The treesitter text objects in `lua/plugs/treesitter.lua` map `na` and `la`
   in visual and operator-pending mode, so `l` and `n` wait `timeoutlen`, and
   they collide with mini.indentscope and mini.ai. The direction is one
-  provider. (Deferred by the user.)
+  provider.
 - mini.surround's `gr` collides with Neovim's default `gr*` LSP maps.
-- `lua/plugs/dap.lua` calls `dap-python.setup` with venv-selector's python,
-  which freezes the adapter's python at first load and needs debugpy in every
-  venv; `setup 'debugpy-adapter'` avoids both.
+- `lua/plugs/dap.lua` calls `dap-python.setup` with venv-selector's python;
+  `setup 'debugpy-adapter'` would give the adapter its own python, with
+  debugpy installed by Mason.
 - none-ls is there only for golangci-lint; the `golangci_lint_ls` server could
   replace it.
 - Telescope keys come in pairs, and the `\` LSP pickers duplicate the
@@ -348,4 +307,3 @@ These parts work, but their design is not ratified and will be reviewed.
 - Snippet families have near-duplicates (the `func` variants, `h1` to `h6`),
   and the `log-debug` choice list is duplicated in `go/utils.lua` and
   `python/utils.lua`. Collapsing them changes triggers.
-- Treesitter parsers outside the explicit list are still installed.

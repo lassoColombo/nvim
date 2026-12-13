@@ -44,8 +44,9 @@ exit only when one is active, which a headless run never has.
 ## The sqls setup
 
 Test `after/lsp/sqls.lua` headless with `nvim --headless --clean -l <script>`.
-`--clean` skips the config, so the script prepends `~/.config/nvim` to the
-runtimepath and Mason's `bin` to `PATH` itself. Set `XDG_CONFIG_HOME` to a
+`--clean` skips the config, so the script puts the worktree on the
+runtimepath itself (the worktree first, its `after/` last, where
+`after/lsp/sqls.lua` is found) and Mason's `bin` on `PATH`. Set `XDG_CONFIG_HOME` to a
 fixture directory, so a bare sqls never reads the real
 `~/.config/sqls/config.yml`. Give files outside the queries dir their own
 `config.yml` marker directory, or `vim.lsp` reuses the client whose root is
