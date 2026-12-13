@@ -154,7 +154,7 @@ return {
     }
 
     require('mini.icons').setup()
-    -- telescope and diffview ask for nvim-web-devicons: serve them mini.icons
+    -- telescope and codediff ask for nvim-web-devicons: serve them mini.icons
     MiniIcons.mock_nvim_web_devicons()
     require('mini.statusline').setup()
 

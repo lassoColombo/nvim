@@ -87,18 +87,25 @@ return {
     },
   },
   {
-    'sindrets/diffview.nvim',
-    cmd = { 'DiffviewOpen', 'DiffviewFileHistory', 'DiffviewClose' },
-    opts = {
-      enhanced_diff_hl = true,
-      view = { merge_tool = { layout = 'diff3_mixed' } },
-    },
+    -- refreshes by itself as files change on disk, which diffview did not
+    'esmuellert/codediff.nvim',
+    cmd = 'CodeDiff',
     keys = {
-      { '<leader>gv', '<cmd>DiffviewOpen<cr>', desc = 'git [v]iew diff (working tree)' },
-      { '<leader>gV', '<cmd>DiffviewFileHistory %<cr>', desc = 'git [V]iew file history' },
-      -- diffview reloads its file list only when the git index changes, not when files are edited
-      { '<leader>gu', '<cmd>DiffviewRefresh<cr>', desc = 'git diffview [u]pdate file list' },
-      { '<leader>gx', '<cmd>DiffviewClose<cr>', desc = 'git close diffview [x]' },
+      { '<leader>gv', '<cmd>CodeDiff<cr>', desc = 'git [v]iew diff (uncommitted)' },
+      {
+        '<leader>gB',
+        function()
+          local branch = vim.trim(vim.fn.system { 'git', 'branch', '--show-current' })
+          -- the base `worktree start` records for the branch
+          local base = vim.trim(vim.fn.system { 'git', 'config', 'branch.' .. branch .. '.worktree-base' })
+          if vim.v.shell_error ~= 0 or base == '' then
+            return vim.notify(branch .. ' has no recorded worktree base: use :CodeDiff <ref>...', vim.log.levels.ERROR)
+          end
+          vim.cmd('CodeDiff ' .. base .. '...')
+        end,
+        desc = 'git diff against the branch [B]ase',
+      },
+      { '<leader>gV', '<cmd>CodeDiff history %<cr>', desc = 'git [V]iew file history' },
     },
   },
 }
