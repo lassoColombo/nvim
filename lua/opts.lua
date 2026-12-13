@@ -72,7 +72,6 @@ vim.opt.expandtab = true
 vim.o.foldmethod = 'expr'
 vim.o.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
 vim.o.foldtext = ''
-vim.o.fillchars = 'foldclose:,foldopen:'
 vim.o.foldlevelstart = 99
 
 -- diff mode: nvim 0.12 ships linematch:40 by default; bump it and use the

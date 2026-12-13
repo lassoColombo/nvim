@@ -157,6 +157,9 @@ return {
     -- telescope and codediff ask for nvim-web-devicons: serve them mini.icons
     MiniIcons.mock_nvim_web_devicons()
     require('mini.statusline').setup()
+    -- replaces vim.notify and shows LSP progress, in a float that takes 'winborder';
+    -- the default winblend blends the transparent float into a near-black band over the cursor line
+    require('mini.notify').setup { window = { winblend = 0 } }
 
     vim.api.nvim_create_autocmd('User', {
       pattern = 'MiniFilesBufferCreate',
