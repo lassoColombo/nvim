@@ -37,9 +37,29 @@ To read state, run a Lua script after startup with
 ends with `vim.cmd 'qa!'`. For example, `vim.fn.maparg('H', 'n', false, true)`
 after `MiniFiles.open()` shows which map owns `H` in the explorer.
 
-Headless runs share the user's data dir. mason-tool-installer installs any
-missing tool there on startup, and the sessions module writes a session on
-exit only when one is active, which a headless run never has.
+Headless runs share the user's data dir. The sessions module writes a session
+on exit only when one is active, which a headless run never has.
+mason-tool-installer installs any missing tool there on startup, and a
+headless run that quits during the install aborts it. The aborted package
+keeps its directory, so Mason counts it as installed and never installs it
+again. Find such packages with `nvim --clean --headless -l <script>`, which
+loads Mason alone and prints every executable an installed package lacks:
+
+```lua
+vim.opt.rtp:append(vim.fn.stdpath 'data' .. '/lazy/mason.nvim')
+require('mason').setup()
+local registry = require 'mason-registry'
+for _, name in ipairs(registry.get_installed_package_names()) do
+  for exe in pairs(registry.get_package(name).spec.bin or {}) do
+    if vim.fn.executable(exe) == 0 then
+      io.stdout:write(name .. ' is missing ' .. exe .. '\n')
+    end
+  end
+end
+```
+
+If a package is broken, the user reinstalls it with `:MasonInstall --force
+<name>`.
 
 ## The sqls setup
 

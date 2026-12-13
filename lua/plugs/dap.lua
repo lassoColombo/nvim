@@ -181,7 +181,9 @@ return {
         },
       }
 
-      require('dap-python').setup(require('venv-selector').python())
+      -- the adapter runs from Mason's own venv; the debuggee's python comes from
+      -- resolve_python, which venv-selector replaces on every activation
+      require('dap-python').setup 'debugpy-adapter'
 
       table.insert(dap.configurations.python, {
         type = 'python',

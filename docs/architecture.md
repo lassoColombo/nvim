@@ -235,9 +235,14 @@ tab, because `:CodeDiff` without arguments inside a CodeDiff tab closes it.
 
 ## Debugging
 
-nvim-dap with dap-ui and the Go and Python adapters. The Python adapter takes
-venv-selector's python when it first loads, so a venv chosen later does not
-reach the debugger, and every venv needs debugpy (see Open).
+nvim-dap with dap-ui and the Go and Python adapters. Python debugging runs two
+processes. The adapter, which speaks DAP to Neovim, is Mason's
+`debugpy-adapter`, with debugpy in Mason's own venv. The debuggee runs on the
+python that dap-python's `resolve_python` returns, which venv-selector replaces
+on every activation; without a selection, dap-python finds `$VIRTUAL_ENV` or a
+`.venv` itself. The debuggee needs no debugpy of its own, so project venvs stay
+untouched. Running the adapter on the project's python is rejected: it would
+fix the adapter's python at the first load and need debugpy in every venv.
 
 ## Languages
 
@@ -297,9 +302,6 @@ These parts work, but their design is not ratified and will be reviewed.
   they collide with mini.indentscope and mini.ai. The direction is one
   provider.
 - mini.surround's `gr` collides with Neovim's default `gr*` LSP maps.
-- `lua/plugs/dap.lua` calls `dap-python.setup` with venv-selector's python;
-  `setup 'debugpy-adapter'` would give the adapter its own python, with
-  debugpy installed by Mason.
 - none-ls is there only for golangci-lint; the `golangci_lint_ls` server could
   replace it.
 - Telescope keys come in pairs, and the `\` LSP pickers duplicate the
