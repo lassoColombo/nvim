@@ -27,7 +27,7 @@ local rose_pine_frappe = {
   surface1 = '#524f67', -- highlight high — line numbers, Visual, LSP references, separators
   surface0 = '#1f1d2e', -- surface — menu selection, input bg
   base = '#191724', -- base — main background
-  mantle = '#090713', -- below base — statusline filename bg
+  mantle = '#090713', -- below base — markdown code blocks, statusline mode text
   crust = '#020109', -- deepest layer
 
   -- not a catppuccin slot: read by highlight_overrides
@@ -64,6 +64,9 @@ return {
             Pmenu = { fg = C.text },
             CmpItemAbbr = { fg = C.text },
             CmpItemAbbrMatch = { fg = C.blue, bold = true },
+            -- catppuccin's mantle reads as a hole in the transparent background; surface is
+            -- the palette's status bar tone
+            MiniStatuslineFilename = { bg = C.surface0 },
           }
           -- syntax roles as in Rosé Pine and the nushell theme: gold strings, pine keywords,
           -- iris numbers; catppuccin's green stays pine so diffs keep their colour
