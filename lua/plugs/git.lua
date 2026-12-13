@@ -1,3 +1,13 @@
+-- Opens a CodeDiff view in place of the one in the current tab, so <leader>gv
+-- and <leader>gB swap views. :CodeDiff without arguments inside a CodeDiff tab
+-- closes it instead of opening the uncommitted changes.
+local function replace_codediff_view(args)
+  if require('codediff').get_session() then
+    vim.cmd 'CodeDiff'
+  end
+  vim.cmd('CodeDiff ' .. args)
+end
+
 return {
   {
     'lewis6991/gitsigns.nvim',
@@ -91,7 +101,13 @@ return {
     'esmuellert/codediff.nvim',
     cmd = 'CodeDiff',
     keys = {
-      { '<leader>gv', '<cmd>CodeDiff<cr>', desc = 'git [v]iew diff (uncommitted)' },
+      {
+        '<leader>gv',
+        function()
+          replace_codediff_view ''
+        end,
+        desc = 'git [v]iew diff (uncommitted)',
+      },
       {
         '<leader>gB',
         function()
@@ -101,7 +117,7 @@ return {
           if vim.v.shell_error ~= 0 or base == '' then
             return vim.notify(branch .. ' has no recorded worktree base: use :CodeDiff <ref>...', vim.log.levels.ERROR)
           end
-          vim.cmd('CodeDiff ' .. base .. '...')
+          replace_codediff_view(base .. '...')
         end,
         desc = 'git diff against the branch [B]ase',
       },
