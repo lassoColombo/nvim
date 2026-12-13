@@ -102,8 +102,12 @@ Every fragment needs its own `opts_extend`: lazy merges fragments in import
 order and only sees the `opts_extend` of the fragments merged so far, so
 without it a later list replaces an earlier one.
 
-**Linters.** Neovim runs no command-line linters on its own. ansible-lint runs
-inside ansiblels, and golangci-lint through none-ls, which exists only for it.
+**Linters.** Neovim runs no command-line linters on its own, so each linter
+runs behind a language server: ansible-lint inside ansiblels, golangci-lint
+through `golangci_lint_ls`. A plugin that turns any command into diagnostics
+(none-ls) is rejected: it would stay for one linter. `golangci_lint_ls` runs
+lspconfig's command, which does not pass `--fix=false`, so a repo whose
+`.golangci.yml` turns fixes on gets them applied on every lint.
 
 **Diagnostics.** `virtual_lines` stays off: on the current line it repeats the
 virtual text.
@@ -302,8 +306,6 @@ These parts work, but their design is not ratified and will be reviewed.
   they collide with mini.indentscope and mini.ai. The direction is one
   provider.
 - mini.surround's `gr` collides with Neovim's default `gr*` LSP maps.
-- none-ls is there only for golangci-lint; the `golangci_lint_ls` server could
-  replace it.
 - Telescope keys come in pairs, and the `\` LSP pickers duplicate the
   `<leader>` LSP maps in `lua/keys.lua`.
 - Snippet families have near-duplicates (the `func` variants, `h1` to `h6`),

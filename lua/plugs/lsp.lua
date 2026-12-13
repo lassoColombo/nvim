@@ -15,6 +15,7 @@ return {
         'cssls',
         'emmet_language_server',
         'eslint',
+        'golangci_lint_ls',
         'gopls',
         'html',
         'jdtls',
@@ -48,6 +49,7 @@ return {
         'css-lsp',
         'emmet-language-server',
         'eslint-lsp',
+        'golangci-lint-langserver',
         'gopls',
         'html-lsp',
         'jdtls',
@@ -64,7 +66,7 @@ return {
         'typescript-language-server',
         'vue-language-server',
         'yaml-language-server',
-        -- linters: ansible-lint runs inside ansiblels, golangci-lint through none-ls
+        -- linters, run by ansiblels and golangci-lint-langserver
         'ansible-lint',
         'golangci-lint',
       },
@@ -80,25 +82,5 @@ return {
         { path = '${3rd}/luv/library', words = { 'vim%.uv' } },
       },
     },
-  },
-  {
-    'nvimtools/none-ls.nvim',
-    event = { 'BufReadPre', 'BufNewFile' },
-    dependencies = { 'nvim-lua/plenary.nvim' },
-    config = function()
-      local null_ls = require 'null-ls'
-
-      local sources = {
-        -- null_ls.builtins.diagnostics.pylint.with {
-        --   diagnostics_postprocess = function(diagnostic)
-        --     diagnostic.code = diagnostic.message_id
-        --   end,
-        -- },
-        -- null_ls.builtins.diagnostics.ansiblelint,
-        null_ls.builtins.diagnostics.golangci_lint,
-        -- null_ls.builtins.diagnostics.djlint,
-      }
-      null_ls.setup { sources = sources }
-    end,
   },
 }
