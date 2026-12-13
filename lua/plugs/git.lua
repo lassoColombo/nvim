@@ -96,6 +96,8 @@ return {
     keys = {
       { '<leader>gv', '<cmd>DiffviewOpen<cr>', desc = 'git [v]iew diff (working tree)' },
       { '<leader>gV', '<cmd>DiffviewFileHistory %<cr>', desc = 'git [V]iew file history' },
+      -- diffview reloads its file list only when the git index changes, not when files are edited
+      { '<leader>gu', '<cmd>DiffviewRefresh<cr>', desc = 'git diffview [u]pdate file list' },
       { '<leader>gx', '<cmd>DiffviewClose<cr>', desc = 'git close diffview [x]' },
     },
   },
