@@ -75,7 +75,11 @@ return {
     },
   },
   config = function()
-    require('mini.files').setup { content = { filter = filter } }
+    require('mini.files').setup {
+      content = { filter = filter },
+      -- H toggles dotfiles (MiniFilesBufferCreate below)
+      mappings = { go_out_plus = '' },
+    }
 
     local ai = require 'mini.ai'
     ai.setup {
