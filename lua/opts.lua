@@ -81,10 +81,13 @@ vim.opt.diffopt:remove 'linematch:40'
 vim.opt.diffopt:append 'linematch:60'
 vim.opt.diffopt:append 'algorithm:histogram'
 
+-- catppuccin's floats are transparent: without a border, hover and signature text sits on the code
+vim.o.winborder = 'rounded'
+
 -- See :help vim.diagnostic.Opts
 vim.diagnostic.config {
   severity_sort = true,
-  float = { border = 'rounded', source = true },
+  float = { source = true },
   underline = { severity = vim.diagnostic.severity.ERROR },
   signs = {
     text = {

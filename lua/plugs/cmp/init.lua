@@ -30,6 +30,11 @@ return {
         end,
       },
       completion = { completeopt = 'menu,menuone,noinsert' },
+      -- bordered() takes 'winborder' and marks the selected item with Visual
+      window = {
+        completion = cmp.config.window.bordered(),
+        documentation = cmp.config.window.bordered(),
+      },
 
       mapping = cmp.mapping.preset.insert {
         ['<C-n>'] = cmp.mapping.select_next_item(),

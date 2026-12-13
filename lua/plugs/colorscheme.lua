@@ -57,6 +57,13 @@ return {
             RenderMarkdownBullet = { fg = C.yellow },
             RenderMarkdownTableHead = { fg = C.rosewater, bold = true },
             RenderMarkdownTableRow = { fg = C.overlay2 },
+            -- transparent floats put surface0 selections on a near-identical background;
+            -- muted menu text would be unreadable on surface1, so items take the body text
+            PmenuSel = { bg = C.surface1 },
+            TelescopeSelection = { bg = C.surface1 },
+            Pmenu = { fg = C.text },
+            CmpItemAbbr = { fg = C.text },
+            CmpItemAbbrMatch = { fg = C.blue, bold = true },
           }
           -- syntax roles as in Rosé Pine and the nushell theme: gold strings, pine keywords,
           -- iris numbers; catppuccin's green stays pine so diffs keep their colour
