@@ -234,8 +234,14 @@ files change on disk, new files included. diffview is rejected: it reloads its
 list only when the git index changes. `<leader>gB` diffs against the base that
 `worktree start` records for the branch in git config
 (`branch.<name>.worktree-base`), so it works only on branches made by
-`worktree start`. `<leader>gv` and `<leader>gB` replace the view open in the
-tab, because `:CodeDiff` without arguments inside a CodeDiff tab closes it.
+`worktree start`. A long-lived branch piles up commits, and the last few are
+often what matters: `<leader>gH` opens codediff's history from that base, each
+commit diffed against its parent, and `<leader>gL` lists the branch's commits
+with their hash, age and subject, each row saying how many commits the diff
+will hold, and diffs from the chosen one up to `HEAD`. The list shows what each
+choice covers because a bare count, `3<leader>gL`, makes the user count commits
+in their head. The diff keys replace the view open in the tab, because
+`:CodeDiff` without arguments inside a CodeDiff tab closes it.
 
 ## Debugging
 
