@@ -101,6 +101,11 @@ top-level `lsp/<name>.lua` would lose to nvim-lspconfig's own
 - **bashls** lints with shellcheck, which Mason installs beside it: without
   it the server reports nothing. shfmt is left out, so shell scripts are not
   reformatted on save.
+- **tombi** serves TOML in place of taplo, which is no longer maintained and
+  fails to fetch the schema catalog. It also formats on save, with the user
+  config in `~/.config/tombi/config.toml`: tombi's defaults would turn every
+  `'…'` string into `"…"` and sort keys where a schema asks for it (the
+  dependencies of a `Cargo.toml`), rewriting files on save.
 - **Compose files** are served by yamlls, whose schemastore schemas validate,
   complete and document them. The Docker Compose language server is not used:
   it adds only links from image names to Docker Hub, and needs a filetype of

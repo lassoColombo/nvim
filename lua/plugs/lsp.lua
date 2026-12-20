@@ -29,8 +29,8 @@ return {
         'ruff',
         'rust_analyzer',
         'sqls',
-        'taplo',
         'terraformls',
+        'tombi',
         'ts_ls',
         'vue_ls',
         'yamlls',
@@ -68,8 +68,8 @@ return {
         -- toolchain. It comes from rustup's `rust-analyzer` component, via the
         -- ~/.cargo/bin proxy, which resolves per-directory from rust-toolchain.toml.
         'sqls',
-        'taplo',
         'terraform-ls',
+        'tombi',
         'typescript-language-server',
         'vue-language-server',
         'yaml-language-server',
