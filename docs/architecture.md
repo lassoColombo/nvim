@@ -222,6 +222,11 @@ where tinty writes it, so a hand edit there does not last.
 the nushell theme: gold strings, bright pine keywords and iris numbers.
 catppuccin's green stays pine, so diffs keep their colour.
 
+catppuccin's integrations are listed by hand, with `auto_integrations` off.
+Auto-detection calls `vim.pack.get`, which creates an empty
+`site/pack/core` that lazy's health check reports as another package manager.
+A new plugin with a catppuccin integration needs its entry in the list.
+
 The background and the floats are transparent, so the terminal's background
 shows through. Floats therefore need borders: `winborder = 'rounded'`, or
 hover and signature text would sit directly on the code. The overrides also

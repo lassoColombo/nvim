@@ -42,6 +42,21 @@ return {
   config = function()
     require('catppuccin').setup {
       flavour = 'frappe',
+      -- by hand: auto-detection calls vim.pack.get, which creates site/pack/core
+      -- and makes lazy's health check warn
+      auto_integrations = false,
+      integrations = {
+        cmp = true,
+        dap = true,
+        dap_ui = true,
+        gitsigns = true,
+        mason = true,
+        mini = { enabled = true, indentscope_color = 'overlay2' },
+        render_markdown = true,
+        telescope = true,
+        treesitter_context = true,
+        which_key = true,
+      },
       transparent_background = true,
       float = {
         transparent = true,
