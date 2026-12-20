@@ -19,12 +19,18 @@ stylua comes from Mason and is not on `PATH` outside Neovim:
 Neovim reads its config from `$XDG_CONFIG_HOME/nvim`. To load a worktree
 instead of `~/.config/nvim`, point `XDG_CONFIG_HOME` at a scratch directory
 holding an `nvim` symlink to the worktree. The data dir stays the user's, so
-the installed plugins and Mason tools are found.
+the installed plugins and Mason tools are found. mise reads its global config
+from `XDG_CONFIG_HOME` too: outside the home directory, where it would still
+find `~/.config/mise/config.toml` as the home's own config, the `nvim` shim
+then fails with "No version is set for shim: nvim". `MISE_GLOBAL_CONFIG_FILE`
+points it back at the real one.
 
 ```nu
 mkdir <scratch>/xdg
 ^ln -s <worktree> <scratch>/xdg/nvim
-with-env {XDG_CONFIG_HOME: '<scratch>/xdg'} { ^nvim --headless +qa | complete }
+with-env {XDG_CONFIG_HOME: '<scratch>/xdg', MISE_GLOBAL_CONFIG_FILE: '~/.config/mise/config.toml'} {
+  ^nvim --headless +qa | complete
+}
 ```
 
 A config error at startup does not change the exit code, which stays 0: the
@@ -35,7 +41,14 @@ file of its filetype or run one of its commands to try it.
 To read state, run a Lua script after startup with
 `-c 'luafile <script>'`. It writes its findings with `io.stdout:write` and
 ends with `vim.cmd 'qa!'`. For example, `vim.fn.maparg('H', 'n', false, true)`
-after `MiniFiles.open()` shows which map owns `H` in the explorer.
+after `MiniFiles.open()` shows which map owns `H` in the explorer. The script
+runs before `VeryLazy` fires, so a plugin on that event (gitsigns) needs
+`require('lazy').load { plugins = { '<name>' } }` first.
+
+A headless Neovim has no screen: windows never scroll and nothing is drawn, so
+whatever depends on the view (treesitter-context, folds, floats placed on
+redraw) is checked in a real terminal instead. Run nvim in a detached tmux
+session, send keys and read the screen with `tmux capture-pane -p`.
 
 Headless runs share the user's data dir. The sessions module writes a session
 on exit only when one is active, which a headless run never has.
@@ -60,6 +73,21 @@ end
 
 If a package is broken, the user reinstalls it with `:MasonInstall --force
 <name>`.
+
+To install, update or remove packages without the user's Neovim, use the same
+Mason-only script and wait for each operation's callback before quitting.
+Nothing else is loaded, so mason-tool-installer cannot start an install of its
+own that the exit would abort:
+
+```lua
+local pkg = registry.get_package '<name>'
+local done = false
+pkg:install({ version = pkg:get_latest_version() }, function(ok, err) done = true end)
+vim.wait(600000, function() return done end, 500)
+```
+
+`pkg:uninstall({}, callback)` removes one the same way. A pypi package builds
+its venv on the `python3` first on `PATH`.
 
 ## The sqls setup
 

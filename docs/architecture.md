@@ -125,6 +125,14 @@ Every fragment needs its own `opts_extend`: lazy merges fragments in import
 order and only sees the `opts_extend` of the fragments merged so far, so
 without it a later list replaces an earlier one.
 
+mason-tool-installer installs what is missing and never updates what is
+installed: updates are a manual `:MasonUpdate`, then `:Mason` and `U`. The
+pypi packages (ansible-lint, sqlfmt, debugpy) each carry a venv bound to the
+exact Python that built it, `installs/python/3.15.3` rather than mise's `3.15`
+link, since Mason resolves the link. A `mise prune` after a Python upgrade
+removes that Python and breaks them; `:MasonInstall --force <name>` rebuilds
+the venv on the current one.
+
 **Linters.** Neovim runs no command-line linters on its own, so each linter
 runs behind a language server: ansible-lint inside ansiblels, golangci-lint
 through `golangci_lint_ls`. A plugin that turns any command into diagnostics
