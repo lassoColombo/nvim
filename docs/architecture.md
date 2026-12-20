@@ -76,12 +76,19 @@ because lazy puts the plugins after the config dir on the runtimepath: a
 top-level `lsp/<name>.lua` would lose to nvim-lspconfig's own
 `lsp/<name>.lua` on shared keys.
 
-- **rust_analyzer** is the only server not installed by Mason. It comes from
+- **rust_analyzer** is not installed by Mason. It comes from
   rustup's `rust-analyzer` component through the `~/.cargo/bin` proxy, which
   picks the version from the project's `rust-toolchain.toml`: a server that
   does not match the project's toolchain gives wrong results. Its diagnostics
   come from clippy, which adds idiom lints to the compiler's errors. Its inlay
   hints are generous because they stay off until the inlay-hint toggle.
+- **gopls**, and dlv for debugging, are not installed by Mason either. They
+  come from `~/.config/mise/config.toml`, which builds them with mise's Go: a
+  Go tool type-checks with the Go it was built with, so it misses the language
+  changes of a newer Go, and Mason builds with whatever Go is on PATH at
+  install and never rebuilds. golangci-lint stays in Mason because it ships
+  prebuilt; it has the same limit, and refuses the modules of a newer Go
+  outright, so it must be updated when Go moves to a new minor.
 - **pyright** leaves organising imports to ruff, which also runs as a server
   and as the formatter, so only one tool rewrites imports.
 - **ts_ls** loads `@vue/typescript-plugin` from inside Mason's

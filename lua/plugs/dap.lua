@@ -244,6 +244,7 @@ return {
   {
     'WhoIsSethDaniel/mason-tool-installer.nvim',
     opts_extend = { 'ensure_installed' },
-    opts = { ensure_installed = { 'debugpy', 'delve' } },
+    -- dlv comes from mise, like gopls (lsp.lua)
+    opts = { ensure_installed = { 'debugpy' } },
   },
 }
