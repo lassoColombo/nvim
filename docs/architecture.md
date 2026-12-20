@@ -94,6 +94,10 @@ top-level `lsp/<name>.lua` would lose to nvim-lspconfig's own
 - **ts_ls** loads `@vue/typescript-plugin` from inside Mason's
   `vue-language-server` package, so the TypeScript in `.vue` files is served.
   The two packages have to stay installed together.
+- **Node servers.** Mason's npm packages start with `#!/usr/bin/env node`, so
+  they run on the Node that mise picks for the directory nvim started in, not
+  on the global one. typescript-language-server 6 declares Node 22.22.2 or
+  newer, which a project pinning an older Node does not meet.
 - **bashls** lints with shellcheck, which Mason installs beside it: without
   it the server reports nothing. shfmt is left out, so shell scripts are not
   reformatted on save.
