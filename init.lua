@@ -14,5 +14,6 @@ if not vim.uv.fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
--- every lua/plugs/<concern>.lua (or <concern>/init.lua) returns lazy specs
-require('lazy').setup 'plugs'
+-- every lua/plugs/<concern>.lua (or <concern>/init.lua) returns lazy specs;
+-- no plugin needs luarocks, which would want a Lua 5.1 this machine lacks
+require('lazy').setup('plugs', { rocks = { enabled = false } })
