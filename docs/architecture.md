@@ -94,6 +94,13 @@ top-level `lsp/<name>.lua` would lose to nvim-lspconfig's own
 - **ts_ls** loads `@vue/typescript-plugin` from inside Mason's
   `vue-language-server` package, so the TypeScript in `.vue` files is served.
   The two packages have to stay installed together.
+- **bashls** lints with shellcheck, which Mason installs beside it: without
+  it the server reports nothing. shfmt is left out, so shell scripts are not
+  reformatted on save.
+- **Compose files** are served by yamlls, whose schemastore schemas validate,
+  complete and document them. The Docker Compose language server is not used:
+  it adds only links from image names to Docker Hub, and needs a filetype of
+  its own (`yaml.docker-compose`).
 
 The web stack (ts, vue, html, css, emmet and their snippets), jdtls,
 terraformls, the Ansible setup and the DAP stack stay even when they look

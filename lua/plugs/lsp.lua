@@ -12,7 +12,9 @@ return {
       -- lspconfig's defaults, merged with after/lsp/<name>.lua where a server needs settings
       vim.lsp.enable {
         'ansiblels',
+        'bashls',
         'cssls',
+        'dockerls',
         'emmet_language_server',
         'eslint',
         'golangci_lint_ls',
@@ -21,6 +23,7 @@ return {
         'jdtls',
         'jsonls',
         'lua_ls',
+        'marksman',
         'nushell',
         'pyright',
         'ruff',
@@ -46,7 +49,9 @@ return {
       ensure_installed = {
         -- language servers
         'ansible-language-server',
+        'bash-language-server',
         'css-lsp',
+        'dockerfile-language-server',
         'emmet-language-server',
         'eslint-lsp',
         'golangci-lint-langserver',
@@ -56,6 +61,7 @@ return {
         'jdtls',
         'json-lsp',
         'lua-language-server',
+        'marksman',
         'pyright',
         'ruff',
         -- rust-analyzer intentionally NOT via Mason: it must match the project
@@ -67,9 +73,10 @@ return {
         'typescript-language-server',
         'vue-language-server',
         'yaml-language-server',
-        -- linters, run by ansiblels and golangci-lint-langserver
+        -- linters, run by ansiblels, golangci-lint-langserver and bashls
         'ansible-lint',
         'golangci-lint',
+        'shellcheck',
       },
     },
   },
