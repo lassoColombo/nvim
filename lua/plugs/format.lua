@@ -30,7 +30,9 @@ return {
     opts = {
       notify_on_error = true,
       format_on_save = function(bufnr)
-        if not autoformat_on_save then
+        -- Java has no formatter of its own here: jdtls's Eclipse profile wraps at 80
+        -- columns and rewraps Javadoc, so it runs only through <leader>f
+        if not autoformat_on_save or vim.bo[bufnr].filetype == 'java' then
           return
         end
         local bufname = vim.api.nvim_buf_get_name(bufnr)

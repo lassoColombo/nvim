@@ -171,7 +171,11 @@ conform.nvim formats on save, with the LSP as the fallback. It replaces
 formatters here (stylua, prettier, goimports, sqlfmt) are command-line tools.
 The format-on-save toggle flips a local flag in `lua/plugs/format.lua`. Files
 under `node_modules/` and `venv/` are never formatted on save, since they are
-someone else's code.
+someone else's code. Java is not formatted on save either, only with
+`<leader>f`: its only formatter is jdtls's default Eclipse profile, which
+wraps lines at 80 columns and rewraps Javadoc, so a save rewrites lines the
+change never touched. Java indents by 4 (`ftplugin/java.lua`), and jdtls
+formats with the buffer's indent.
 
 golines wraps Go at 125 columns: its default of 100 puts one argument per
 line, which is too aggressive. ruff comes with the language servers, and
