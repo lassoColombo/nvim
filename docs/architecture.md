@@ -1,6 +1,6 @@
 # nvim: architecture
 
-The user's Neovim configuration: Neovim 0.12, lazy.nvim as the plugin manager,
+The user's Neovim configuration: Neovim 0.13, lazy.nvim as the plugin manager,
 written entirely in Lua.
 
 This file says what runs and why; the code says how. `testing.md` says how to
