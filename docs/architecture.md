@@ -164,6 +164,11 @@ works before the first insert. The LuaSnip keys (`<C-j>`, `<C-k>`, `<C-h>`,
 `<C-l>`) call `fallback()` outside a snippet, so the key keeps its normal
 insert-mode behaviour.
 
+CSS classes and ids in html, vue and stylesheets come from nvim-html-css, an
+in-process language server (`html-css-lsp`) that cmp reaches through
+`nvim_lsp`. It loads at startup: loaded with cmp on the first insert, it never
+attached to the buffer that triggered the load.
+
 Snippets are hand-written in `lua/plugs/cmp/snippets/` and loaded by LuaSnip's
 Lua loader: `<ft>.lua` or `<ft>/*.lua`, where `<ft>` is the Neovim filetype
 (`python`, `nu`, `typescript`, ...). Each file returns a list of snippet

@@ -12,12 +12,6 @@ return {
     'hrsh7th/cmp-nvim-lsp',
     'hrsh7th/cmp-path',
     'hrsh7th/cmp-nvim-lsp-signature-help',
-    {
-      'Jezda1337/nvim-html-css',
-      opts = {
-        enable_on = { 'html', 'vue', 'css', 'less', 'scss' },
-      },
-    },
   },
   config = function()
     local cmp = require 'cmp'
@@ -83,7 +77,6 @@ return {
         { name = 'nvim_lsp_signature_help', priority = 850 },
         { name = 'path', priority = 700 },
         { name = 'buffer', priority = 300 },
-        { name = 'html-css', priority = 800 },
         { name = 'lazydev', priority = 1100, group_index = 0 },
       },
     }
