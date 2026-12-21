@@ -29,6 +29,7 @@ return {
         'comment',
         'dockerfile',
         'hcl',
+        'helm',
         'make',
         'nu',
         'terraform',

@@ -19,6 +19,7 @@ return {
         'eslint',
         'golangci_lint_ls',
         'gopls',
+        'helm_ls',
         'html',
         'jdtls',
         'jsonls',
@@ -55,6 +56,7 @@ return {
         'emmet-language-server',
         'eslint-lsp',
         'golangci-lint-langserver',
+        'helm-ls',
         -- gopls intentionally NOT via Mason: mise builds it with its own Go, so
         -- it understands modules of the Go in use (~/.config/mise/config.toml).
         'html-lsp',

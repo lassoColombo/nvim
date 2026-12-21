@@ -114,6 +114,13 @@ top-level `lsp/<name>.lua` would lose to nvim-lspconfig's own
   buffer with a top-level `apiVersion:` and `kind:` to the `kubernetes` list
   when yamlls attaches. A file that gains them later gets the schema only
   once reopened. Helm templates are left out: their `{{ }}` is not YAML.
+- **Helm charts** are not detected by Neovim, which reads their templates as
+  yaml and drowns them in syntax errors. `ftdetect/helm.lua` gives files under
+  a chart's `templates/` (a `Chart.yaml` above them) the `helm` filetype and
+  the `values*.yaml` beside `Chart.yaml` `yaml.helm-values`. helm_ls serves
+  both, running yamlls on the rendered YAML; treesitter parses templates with
+  the `helm` dialect of go-template. A template that switches its `kind` with
+  `{{ if }}` gets schema warnings for the branch the schema does not match.
 - **ansiblels** takes `ansible` and its Python from ansible-lint's Mason venv,
   since no Ansible is installed elsewhere: without them module hover is empty
   and completion offers only task keywords. The ansible-core there is the one
