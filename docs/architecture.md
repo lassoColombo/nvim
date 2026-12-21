@@ -97,7 +97,8 @@ top-level `lsp/<name>.lua` would lose to nvim-lspconfig's own
 - **Node servers.** Mason's npm packages start with `#!/usr/bin/env node`, so
   they run on the Node that mise picks for the directory nvim started in, not
   on the global one. typescript-language-server 6 declares Node 22.22.2 or
-  newer, which a project pinning an older Node does not meet.
+  newer but does not enforce it, and it runs on the 22.14.0 that
+  `orville-frontend` pins; a project on an older major may not be served.
 - **bashls** lints with shellcheck, which Mason installs beside it: without
   it the server reports nothing. shfmt is left out, so shell scripts are not
   reformatted on save.
