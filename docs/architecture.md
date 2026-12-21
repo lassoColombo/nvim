@@ -106,6 +106,13 @@ top-level `lsp/<name>.lua` would lose to nvim-lspconfig's own
   config in `~/.config/tombi/config.toml`: tombi's defaults would turn every
   `'…'` string into `"…"` and sort keys where a schema asks for it (the
   dependencies of a `Cargo.toml`), rewriting files on save.
+- **Kubernetes manifests** get yamlls's Kubernetes schema (its default
+  version, the minor of the clusters) and, through its CRD store, the schemas
+  of custom resources. yamlls applies it only to files a glob matches, and the
+  manifests follow no naming pattern, so `after/lsp/yamlls.lua` adds each
+  buffer with a top-level `apiVersion:` and `kind:` to the `kubernetes` list
+  when yamlls attaches. A file that gains them later gets the schema only
+  once reopened. Helm templates are left out: their `{{ }}` is not YAML.
 - **Compose files** are served by yamlls, whose schemastore schemas validate,
   complete and document them. The Docker Compose language server is not used:
   it adds only links from image names to Docker Hub, and needs a filetype of
