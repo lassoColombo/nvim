@@ -44,7 +44,7 @@ The core files hold what belongs to Neovim itself:
 |------|-------|
 | `lua/opts.lua` | Options, disabled builtin plugins and providers, `vim.diagnostic.config` |
 | `lua/keys.lua` | Core maps: windows, quickfix, clipboard, diagnostics, LSP, toggles of core options, treesitter inspection |
-| `lua/aucmds.lua` | Yank highlight, `q` to close helper windows, LSP document highlight |
+| `lua/aucmds.lua` | Yank and paste highlight, `q` to close helper windows, LSP document highlight |
 | `lua/toggle.lua` | The one function every toggle reports its new state through |
 
 Plugins load lazily, on `event`, `cmd`, `ft` or `keys`. A spec with `keys` is

@@ -1,8 +1,8 @@
--- Highlight when yanking (copying) text
---  Try it with `yap` in normal mode
+-- Highlight yanked and pasted text
+--  Try it with `yap` or `p` in normal mode
 --  See `:help vim.hl.hl_op()`
-vim.api.nvim_create_autocmd('TextYankPost', {
-  desc = 'Highlight when yanking (copying) text',
+vim.api.nvim_create_autocmd({ 'TextYankPost', 'TextPutPost' }, {
+  desc = 'Highlight yanked and pasted text',
   group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
   callback = function()
     vim.hl.hl_op()
@@ -14,7 +14,7 @@ vim.api.nvim_create_autocmd('FileType', {
   group = vim.api.nvim_create_augroup('q-quits', { clear = true }),
   pattern = { 'checkhealth', 'git', 'gitsigns-blame', 'help', 'qf', 'sqls_output' },
   callback = function(event)
-    vim.keymap.set('n', 'q', '<cmd>q<CR>', { desc = 'quit', buf = event.buf })
+    vim.keymap.set('n', 'q', '<cmd>q<CR>', { desc = 'quit', buffer = event.buf })
   end,
 })
 
