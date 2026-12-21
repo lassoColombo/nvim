@@ -143,59 +143,9 @@ return {
       },
     },
     config = function()
-      local dap = require 'dap'
-      local dapui = require 'dapui'
-
-      ---@diagnostic disable-next-line: missing-fields
-      dapui.setup {
-        icons = { expanded = '▾', collapsed = '▸', current_frame = '*' },
-        ---@diagnostic disable-next-line: missing-fields
-        controls = {
-          icons = {
-            pause = '⏸️',
-            play = '▶',
-            step_into = '⏎',
-            step_over = '⏭',
-            step_out = '⏮',
-            step_back = 'b',
-            run_last = '▶▶',
-            terminate = '⏹',
-            disconnect = '⏏',
-          },
-        },
-      }
-
-      dap.listeners.after.event_initialized['dapui_config'] = function()
-        dapui.open()
-      end
-      dap.listeners.before.event_terminated['dapui_config'] = function()
-        dapui.close()
-      end
-      dap.listeners.before.event_exited['dapui_config'] = function()
-        dapui.close()
-      end
-
-      require('dap-go').setup {
-        delve = {
-          detached = vim.fn.has 'darwin' == 0,
-        },
-      }
-
-      -- the adapter runs from Mason's own venv; the debuggee's python comes from
-      -- resolve_python, which venv-selector replaces on every activation
-      require('dap-python').setup 'debugpy-adapter'
-
-      table.insert(dap.configurations.python, {
-        type = 'python',
-        request = 'launch',
-        name = 'Django manage.py',
-        program = '${workspaceFolder}/manage.py',
-        args = function()
-          return vim.split(vim.fn.input 'manage.py args: ', ' ')
-        end,
-        django = true,
-        justMyCode = false,
-      })
+      require('plugs.dap.ui').setup()
+      require('plugs.dap.go').setup()
+      require('plugs.dap.python').setup()
 
       vim.fn.sign_define('DapBreakpoint', { text = '✋', texthl = '', linehl = '', numhl = '' })
       vim.fn.sign_define('DapBreakpointCondition', { text = '🤞', texthl = '', linehl = '', numhl = '' })

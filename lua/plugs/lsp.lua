@@ -40,7 +40,7 @@ return {
   },
   {
     -- Loaded at startup: it installs what is missing on VimEnter. Other spec
-    -- files add the tools they use (format.lua, dap.lua); every fragment repeats
+    -- files add the tools they use (format.lua, dap/init.lua); every fragment repeats
     -- opts_extend, since lazy merges fragments in import order and only sees
     -- the opts_extend of the fragments merged so far.
     'WhoIsSethDaniel/mason-tool-installer.nvim',
