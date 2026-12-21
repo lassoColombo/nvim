@@ -247,6 +247,14 @@ The families:
 | `<leader><leader><leader>` | toggles |
 | `F1` to `F12` | the debugger, in the classic F-key layout |
 
+The LSP and diagnostics queries have two keys on purpose: `<leader>r` sends
+the references to the quickfix list, where `]q` walks them after the window is
+closed, and `\r` opens a picker that filters them. The same holds for `t`,
+`T`, `i`, `s`, `S`, `d` and `D`. The most used pickers also have a Ctrl key
+beside their `\` one (`<C-f>` and `\f`, `<C-s>` and `\F`, `<C-b>` and `\b`,
+`\\` and `\g`): Ctrl for speed, `\` so that every picker sits under one
+prefix.
+
 Every toggle reports its new state through `require 'toggle'`: INFO when the
 thing turns on, WARN when it turns off.
 
@@ -387,8 +395,6 @@ These parts work, but their design is not ratified and will be reviewed.
   in visual and operator-pending mode, so `l` and `n` wait `timeoutlen`, and
   they collide with mini.indentscope and mini.ai. The direction is one
   provider.
-- Telescope keys come in pairs, and the `\` LSP pickers duplicate the
-  `<leader>` LSP maps in `lua/keys.lua`.
 - Snippet families have near-duplicates (the `func` variants, `h1` to `h6`),
   and the `log-debug` choice list is duplicated in `go/utils.lua` and
   `python/utils.lua`. Collapsing them changes triggers.
