@@ -333,7 +333,9 @@ files change on disk, new files included. diffview is rejected: it reloads its
 list only when the git index changes. `<leader>gB` diffs against the base that
 `worktree start` records for the branch in git config
 (`branch.<name>.worktree-base`), so it works only on branches made by
-`worktree start`. A long-lived branch piles up commits, and the last few are
+`worktree start`. In a repo with origin it takes origin's copy of that base,
+as `worktree list` and zellij's ai mode do, so that the diff is the one a merge
+request shows, whether the local base is behind origin's or ahead of it. A long-lived branch piles up commits, and the last few are
 often what matters: `<leader>gH` opens codediff's history from that base, each
 commit diffed against its parent, and `<leader>gL` lists the branch's commits
 with their hash, age and subject, each row saying how many commits the diff
@@ -402,7 +404,3 @@ These parts work, but their design is not ratified and will be reviewed.
 - jdtls stays at 1.60.0: Mason's registry points 1.64.0 at a snapshot
   download.eclipse.org removed (mason-registry PRs #18478 and #18482). Once
   either is merged, update with `:MasonUpdate`, then `U` in `:Mason`.
-- `<leader>gB`, `gH` and `gL` take the branch's base as `worktree start`
-  recorded it, the local branch, while zellij's ai mode diffs against the base
-  on origin, as `worktree list` does: with a local base behind origin's the
-  two show different diffs.

@@ -8,14 +8,20 @@ local function replace_codediff_view(args)
   vim.cmd('CodeDiff ' .. args)
 end
 
--- The base `worktree start` records for the current branch, or nil with an
--- error shown.
+-- The base `worktree start` records for the current branch, origin's in a
+-- repo with origin, as `worktree list` compares with (branch-state-of in
+-- ~/.config/agents/nushell/worktree/branch-state.nu); or nil with an error
+-- shown.
 local function worktree_base()
   local branch = vim.trim(vim.fn.system { 'git', 'branch', '--show-current' })
   local base = vim.trim(vim.fn.system { 'git', 'config', 'branch.' .. branch .. '.worktree-base' })
   if vim.v.shell_error ~= 0 or base == '' then
     vim.notify(branch .. ' has no recorded worktree base: use :CodeDiff <ref>...', vim.log.levels.ERROR)
     return nil
+  end
+  vim.fn.system { 'git', 'remote', 'get-url', 'origin' }
+  if vim.v.shell_error == 0 then
+    return 'origin/' .. base
   end
   return base
 end
