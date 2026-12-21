@@ -113,6 +113,10 @@ top-level `lsp/<name>.lua` would lose to nvim-lspconfig's own
   buffer with a top-level `apiVersion:` and `kind:` to the `kubernetes` list
   when yamlls attaches. A file that gains them later gets the schema only
   once reopened. Helm templates are left out: their `{{ }}` is not YAML.
+- **ansiblels** takes `ansible` and its Python from ansible-lint's Mason venv,
+  since no Ansible is installed elsewhere: without them module hover is empty
+  and completion offers only task keywords. The ansible-core there is the one
+  ansible-lint depends on, so it moves when ansible-lint is updated.
 - **Compose files** are served by yamlls, whose schemastore schemas validate,
   complete and document them. The Docker Compose language server is not used:
   it adds only links from image names to Docker Hub, and needs a filetype of
