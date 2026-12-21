@@ -82,27 +82,4 @@ return {
       },
     },
   },
-  {
-    'folke/lazydev.nvim',
-    ft = 'lua', -- only load on lua files
-    opts = {
-      library = {
-        -- See the configuration section for more details
-        -- Load luvit types when the `vim.uv` word is found
-        { path = '${3rd}/luv/library', words = { 'vim%.uv' } },
-      },
-    },
-  },
-  {
-    -- an in-process language server completing the classes and ids of the
-    -- stylesheets a file links or embeds. Loaded at startup: loaded later, it
-    -- skips the buffer that triggered the load.
-    'Jezda1337/nvim-html-css',
-    lazy = false,
-    dependencies = { 'nvim-treesitter/nvim-treesitter' },
-    main = 'html-css',
-    opts = {
-      enable_on = { 'html', 'vue', 'css', 'less', 'scss' }, -- file extensions, not filetypes
-    },
-  },
 }
