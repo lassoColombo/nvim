@@ -14,7 +14,7 @@ vim.api.nvim_create_autocmd('FileType', {
   group = vim.api.nvim_create_augroup('q-quits', { clear = true }),
   pattern = { 'checkhealth', 'git', 'gitsigns-blame', 'help', 'qf', 'sqls_output' },
   callback = function(event)
-    vim.keymap.set('n', 'q', '<cmd>q<CR>', { desc = 'quit', buffer = event.buf })
+    vim.keymap.set('n', 'q', '<cmd>q<CR>', { desc = 'quit', buf = event.buf })
   end,
 })
 
@@ -30,15 +30,15 @@ vim.api.nvim_create_autocmd('LspAttach', {
       return
     end
     -- a second capable client on the buffer must not stack another pair
-    vim.api.nvim_clear_autocmds { group = lsp_highlight, buffer = event.buf }
+    vim.api.nvim_clear_autocmds { group = lsp_highlight, buf = event.buf }
     vim.api.nvim_create_autocmd({ 'CursorHold', 'CursorHoldI' }, {
       group = lsp_highlight,
-      buffer = event.buf,
+      buf = event.buf,
       callback = vim.lsp.buf.document_highlight,
     })
     vim.api.nvim_create_autocmd({ 'CursorMoved', 'CursorMovedI' }, {
       group = lsp_highlight,
-      buffer = event.buf,
+      buf = event.buf,
       callback = vim.lsp.buf.clear_references,
     })
   end,
@@ -54,6 +54,6 @@ vim.api.nvim_create_autocmd('LspDetach', {
       end
     end
     vim.lsp.util.buf_clear_references(event.buf)
-    vim.api.nvim_clear_autocmds { group = lsp_highlight, buffer = event.buf }
+    vim.api.nvim_clear_autocmds { group = lsp_highlight, buf = event.buf }
   end,
 })

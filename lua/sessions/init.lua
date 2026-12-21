@@ -89,7 +89,7 @@ M.manage = function()
   vim.keymap.set('n', 'q', '<cmd>close<cr>', { buffer = buf, nowait = true, silent = true })
 
   vim.api.nvim_create_autocmd('BufWriteCmd', {
-    buffer = buf,
+    buf = buf,
     callback = function()
       local on_disk = {}
       for _, name in ipairs(M.list()) do

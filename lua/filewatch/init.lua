@@ -75,7 +75,7 @@ M.diff = function(buf)
   vim.cmd 'diffthis'
 
   vim.api.nvim_create_autocmd('BufWipeout', {
-    buffer = scratch,
+    buf = scratch,
     once = true,
     callback = function()
       if not vim.api.nvim_buf_is_valid(buf) then
