@@ -34,7 +34,7 @@ Every change follows these.
 ## Startup and loading
 
 `init.lua` loads the core modules (`opts`, `keys`, `aucmds`), sets up the
-personal modules (`filewatch`, `sessions`), bootstraps lazy.nvim and calls
+personal module `sessions`, bootstraps lazy.nvim and calls
 `require('lazy').setup 'plugs'`. lazy then imports every
 `lua/plugs/<name>.lua` and every `lua/plugs/<name>/init.lua`.
 
@@ -252,7 +252,7 @@ thing turns on, WARN when it turns off.
 
 `<leader>w` runs `:update`, not `:w`. `:update` writes only a modified buffer,
 so a needless write does not bump the file's mtime and make the other Neovim
-instances reload it (see filewatch).
+instances reload it (see Editing).
 
 ## UI and colours
 
@@ -291,6 +291,16 @@ buffer. In it, `H` has one meaning, the dotfiles toggle; mini.files' own `H`
 is turned off. mini.ai adds treesitter-based objects (function, class, block)
 and function calls to Neovim's text objects. nvim-bqf adds a preview to the
 quickfix window, which has none.
+
+Files changed on disk, by another Neovim instance or any other program, are
+left to `'autoread'`. Neovim watches each file buffer with an OS file watcher
+and runs `:checktime` on it 100 ms after a change: an unmodified buffer
+reloads silently, a modified one asks with the W12 prompt. A personal module
+that polled `:checktime` on a timer, reported every reload and offered a diff
+in the conflict prompt is rejected: the watcher made the polling redundant,
+and the rest did not earn its code. The W12 prompt also appears in insert mode
+and takes the next typed key as its answer, so typing a word that starts with
+`l` reloads the file and drops the unsaved changes; one `u` brings them back.
 
 ## Git
 
@@ -339,14 +349,6 @@ fix the adapter's python at the first load and need debugpy in every venv.
 These are plain Lua modules in `lua/`, not lazy specs, and each `setup()`
 creates its own keymaps.
 
-- **filewatch** keeps buffers in sync when several Neovim instances edit the
-  same repo. On its own, Neovim checks the file on disk only after a shell
-  command, on `FocusGained` and on `:checktime`. Focus events are unreliable
-  through a multiplexer, so a buffer could sit on stale content for hours and
-  then overwrite the other instance's work on `:w`. filewatch runs
-  `:checktime` on more events and on a timer, in normal mode only. It reports
-  every reload, asks what to do when a modified buffer's file changed on disk,
-  and warns when the file is already open in another running Neovim.
 - **sessions** keeps one `:mksession` file per working directory. On exit it
   updates only a session that is active (resumed or written in this run), so
   a quick `nvim file`, a commit message or a `kubectl edit` cannot replace the
