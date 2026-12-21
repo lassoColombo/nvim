@@ -289,7 +289,11 @@ nvim-web-devicons, so there is one icon set.
 mini.files replaces netrw, which is disabled: it edits the file system as a
 buffer. In it, `H` has one meaning, the dotfiles toggle; mini.files' own `H`
 is turned off. mini.ai adds treesitter-based objects (function, class, block)
-and function calls to Neovim's text objects. nvim-bqf adds a preview to the
+and function calls to Neovim's text objects. mini.surround keeps its default
+`s` prefix (`sa`, `sd`, `sr`, `sf`, `sh`) and turns `s` itself off; `cl` does
+what `s` did. A `g` prefix was rejected: `gr` waits on Neovim's `gr*` LSP maps
+and loses the `t` and `i` surroundings to `grt` and `gri`, and `ga` and `gd`
+hide Vim's own. nvim-bqf adds a preview to the
 quickfix window, which has none.
 
 Files changed on disk, by another Neovim instance or any other program, are
@@ -383,7 +387,6 @@ These parts work, but their design is not ratified and will be reviewed.
   in visual and operator-pending mode, so `l` and `n` wait `timeoutlen`, and
   they collide with mini.indentscope and mini.ai. The direction is one
   provider.
-- mini.surround's `gr` collides with Neovim's default `gr*` LSP maps.
 - Telescope keys come in pairs, and the `\` LSP pickers duplicate the
   `<leader>` LSP maps in `lua/keys.lua`.
 - Snippet families have near-duplicates (the `func` variants, `h1` to `h6`),
