@@ -23,12 +23,7 @@ return {
   ),
 
   -- Headings
-  u.s('h1', u.fmt('<h1>{}</h1>', { u.i(1, 'Heading 1') })),
-  u.s('h2', u.fmt('<h2>{}</h2>', { u.i(1, 'Heading 2') })),
-  u.s('h3', u.fmt('<h3>{}</h3>', { u.i(1, 'Heading 3') })),
-  u.s('h4', u.fmt('<h4>{}</h4>', { u.i(1, 'Heading 4') })),
-  u.s('h5', u.fmt('<h5>{}</h5>', { u.i(1, 'Heading 5') })),
-  u.s('h6', u.fmt('<h6>{}</h6>', { u.i(1, 'Heading 6') })),
+  u.s('h', u.fmt('<h{}>{}</h{}>', { u.c(1, { u.t '1', u.t '2', u.t '3', u.t '4', u.t '5', u.t '6' }), u.i(2, 'Heading'), u.rep(1) })),
 
   -- Paragraphs and text
   u.s('p', u.fmt('<p>{}</p>', { u.i(1, 'Paragraph text') })),

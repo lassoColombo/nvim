@@ -395,9 +395,8 @@ These parts work, but their design is not ratified and will be reviewed.
   in visual and operator-pending mode, so `l` and `n` wait `timeoutlen`, and
   they collide with mini.indentscope and mini.ai. The direction is one
   provider.
-- Snippet families have near-duplicates (the `func` variants, `h1` to `h6`),
-  and the `log-debug` choice list is duplicated in `go/utils.lua` and
-  `python/utils.lua`. Collapsing them changes triggers.
+- The `func` snippet variants are near-duplicates. Collapsing them changes
+  triggers.
 - jdtls stays at 1.60.0: Mason's registry points 1.64.0 at a snapshot
   download.eclipse.org removed (mason-registry PRs #18478 and #18482). Once
   either is merged, update with `:MasonUpdate`, then `U` in `:Mason`.
