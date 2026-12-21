@@ -5,29 +5,15 @@ return {
     'func',
     u.fmt(
       [[
-      local function {}({})
+      {} {}({})
         {}
       end
   ]],
       {
-        u.i(1, 'name'),
-        u.i(2, ''),
+        u.c(1, { u.t 'local function', u.t 'function' }),
+        u.i(2, 'name'),
         u.i(3, ''),
-      }
-    )
-  ),
-  u.s(
-    'func-global',
-    u.fmt(
-      [[
-      function {}({})
-        {}
-      end
-  ]],
-      {
-        u.i(1, 'name'),
-        u.i(2, ''),
-        u.i(3, ''),
+        u.i(4, ''),
       }
     )
   ),

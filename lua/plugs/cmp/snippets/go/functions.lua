@@ -2,34 +2,19 @@ local u = require 'plugs.cmp.snippet_utils'
 
 return {
   u.s(
-    'func-defer',
+    'func-invoke',
     u.fmt(
       [[
-      defer func({}) {} {{
+      {} func({}) {} {{
         {}
       }}({})
   ]],
       {
-        u.i(1, ''),
+        u.c(1, { u.t 'defer', u.t 'go' }),
         u.i(2, ''),
         u.i(3, ''),
         u.i(4, ''),
-      }
-    )
-  ),
-  u.s(
-    'func-goroutine',
-    u.fmt(
-      [[
-      go func({}) {} {{
-        {}
-      }}({})
-  ]],
-      {
-        u.i(1, ''),
-        u.i(2, ''),
-        u.i(3, ''),
-        u.i(4, ''),
+        u.i(5, ''),
       }
     )
   ),

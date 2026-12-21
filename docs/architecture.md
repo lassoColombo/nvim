@@ -181,6 +181,13 @@ Lua loader: `<ft>.lua` or `<ft>/*.lua`, where `<ft>` is the Neovim filetype
 (`python`, `nu`, `typescript`, ...). Each file returns a list of snippet
 definitions built with the helpers in `lua/plugs/cmp/snippet_utils.lua`.
 
+Variants that differ only by a keyword share one trigger, and a choice node
+picks the keyword: in Rust's `func`, `<C-h>` cycles `pub` and `async` and
+`<C-l>` lists them; in html's `h`, the same keys pick the level. A variant with a different shape keeps its own
+trigger (`func-method`, `func-typed`). Python's `func` and `func-async` stay
+apart for that reason: `func` defaults to `*args, **kwargs` and has no return
+annotation.
+
 Snippets valid in both JavaScript and TypeScript live in `javascript/`, typed
 ones in `typescript/`, so `.js` and `.jsx` files never get TypeScript-only
 syntax. `filetype_extend` gives typescript and both react filetypes the
@@ -395,8 +402,6 @@ These parts work, but their design is not ratified and will be reviewed.
   in visual and operator-pending mode, so `l` and `n` wait `timeoutlen`, and
   they collide with mini.indentscope and mini.ai. The direction is one
   provider.
-- The `func` snippet variants are near-duplicates. Collapsing them changes
-  triggers.
 - jdtls stays at 1.60.0: Mason's registry points 1.64.0 at a snapshot
   download.eclipse.org removed (mason-registry PRs #18478 and #18482). Once
   either is merged, update with `:MasonUpdate`, then `U` in `:Mason`.

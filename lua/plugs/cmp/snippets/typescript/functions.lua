@@ -1,35 +1,31 @@
 local u = require 'plugs.cmp.snippet_utils'
 
+-- an async function returns a Promise of the declared type
+local function promise_open(args)
+  return args[1][1] == 'async ' and 'Promise<' or ''
+end
+
+local function promise_close(args)
+  return args[1][1] == 'async ' and '>' or ''
+end
+
 return {
   u.s(
     'func',
     u.fmt(
       [[
-      function {}({}): {} {{
+      {}function {}({}): {}{}{} {{
         {}
       }}
   ]],
       {
-        u.i(1, 'name'),
-        u.i(2, ''),
-        u.i(3, 'void'),
-        u.i(4, ''),
-      }
-    )
-  ),
-  u.s(
-    'func-async',
-    u.fmt(
-      [[
-      async function {}({}): Promise<{}> {{
-        {}
-      }}
-  ]],
-      {
-        u.i(1, 'name'),
-        u.i(2, ''),
-        u.i(3, 'void'),
-        u.i(4, ''),
+        u.c(1, { u.t '', u.t 'async ' }),
+        u.i(2, 'name'),
+        u.i(3, ''),
+        u.f(promise_open, { 1 }),
+        u.i(4, 'void'),
+        u.f(promise_close, { 1 }),
+        u.i(5, ''),
       }
     )
   ),
@@ -37,31 +33,18 @@ return {
     'func-arrow',
     u.fmt(
       [[
-      const {} = ({}): {} => {{
+      const {} = {}({}): {}{}{} => {{
         {}
       }}
   ]],
       {
         u.i(1, 'name'),
-        u.i(2, ''),
-        u.i(3, 'void'),
-        u.i(4, ''),
-      }
-    )
-  ),
-  u.s(
-    'func-arrow-async',
-    u.fmt(
-      [[
-      const {} = async ({}): Promise<{}> => {{
-        {}
-      }}
-  ]],
-      {
-        u.i(1, 'name'),
-        u.i(2, ''),
-        u.i(3, 'void'),
-        u.i(4, ''),
+        u.c(2, { u.t '', u.t 'async ' }),
+        u.i(3, ''),
+        u.f(promise_open, { 2 }),
+        u.i(4, 'void'),
+        u.f(promise_close, { 2 }),
+        u.i(5, ''),
       }
     )
   ),

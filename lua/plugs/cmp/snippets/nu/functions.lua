@@ -5,62 +5,15 @@ return {
     'func',
     u.fmt(
       [[
-      def {} [ {} ] {{
+      {} {} [ {} ] {{
         {}
       }}
-      ]],
+  ]],
       {
-        u.i(1, 'name'),
-        u.i(2, 'params'),
-        u.i(3, 'body'),
-      }
-    )
-  ),
-
-  u.s(
-    'func-export',
-    u.fmt(
-      [[
-      export def {} [ {} ] {{
-        {}
-      }}
-      ]],
-      {
-        u.i(1, 'name'),
-        u.i(2, 'params'),
-        u.i(3, 'body'),
-      }
-    )
-  ),
-
-  u.s(
-    'func-env',
-    u.fmt(
-      [[
-      def --env {} [ {} ] {{
-        {}
-      }}
-      ]],
-      {
-        u.i(1, 'name'),
-        u.i(2, 'params'),
-        u.i(3, 'body'),
-      }
-    )
-  ),
-
-  u.s(
-    'func-env-export',
-    u.fmt(
-      [[
-      export def --env {} [ {} ] {{
-        {}
-      }}
-      ]],
-      {
-        u.i(1, 'name'),
-        u.i(2, 'params'),
-        u.i(3, 'body'),
+        u.c(1, { u.t 'def', u.t 'export def', u.t 'def --env', u.t 'export def --env' }),
+        u.i(2, 'name'),
+        u.i(3, 'params'),
+        u.i(4, 'body'),
       }
     )
   ),
