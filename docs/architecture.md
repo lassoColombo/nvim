@@ -397,7 +397,7 @@ These parts work, but their design is not ratified and will be reviewed.
 
 - Split `lua/plugs/` into one file or directory per plugin. `git.lua`,
   `markdown.lua`, `treesitter.lua` and `dap.lua` hold several.
-- The treesitter text objects in `lua/plugs/treesitter.lua` map `na` and `la`
+- The treesitter text objects in `lua/plugs/treesitter_textobjects.lua` map `na` and `la`
   in visual and operator-pending mode, so `l` and `n` wait `timeoutlen`, and
   they collide with mini.indentscope and mini.ai. The direction is one
   provider.
