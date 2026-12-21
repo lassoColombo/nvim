@@ -203,6 +203,12 @@ highlighting and indent on every buffer whose language has a parser. The
 parsers come from an explicit list; anything else is installed on demand with
 `:TSInstall`.
 
+A parser that nvim-treesitter drops from its registry stays installed: its
+`.so` and revision file remain under `site/`, its queries become a broken
+link, `:TSUninstall` skips it as unsupported, and every `:TSUpdate` reports
+"Parser not available". Such a parser is removed by hand from
+`site/parser`, `site/queries` and `site/parser-info`.
+
 nvim-treesitter-context, which shows the enclosing blocks at the top of the
 window, is attached only to yaml and json. This is an experiment, not a
 decision.
