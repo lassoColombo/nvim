@@ -402,3 +402,7 @@ These parts work, but their design is not ratified and will be reviewed.
 - jdtls stays at 1.60.0: Mason's registry points 1.64.0 at a snapshot
   download.eclipse.org removed (mason-registry PRs #18478 and #18482). Once
   either is merged, update with `:MasonUpdate`, then `U` in `:Mason`.
+- `<leader>gB`, `gH` and `gL` take the branch's base as `worktree start`
+  recorded it, the local branch, while zellij's ai mode diffs against the base
+  on origin, as `worktree list` does: with a local base behind origin's the
+  two show different diffs.
